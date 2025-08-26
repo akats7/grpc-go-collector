@@ -1,0 +1,28 @@
+# docker-compose.yml
+version: "3.9"
+services:
+  collector-sink:
+    build:
+      dockerfile: Dockerfiles/Dockerfile-sink
+    container_name: sinkcollector
+    ports:
+      - "4318:4314"
+  collector-0.112.0:
+    build:
+      dockerfile: Dockerfiles/Dockerfile-old
+    container_name: oldcollector
+    ports:
+      - "4315:4318"
+  collector-0.133.0-newclient:
+    build:
+      dockerfile: Dockerfiles/Dockerfile-new
+    container_name: newcollector
+    ports:
+      - "4316:4318"
+  pinger:
+    build: Dockerfiles/Dockerfile-app
+    depends_on: [ collector-sink ]
+
+networks:
+  devnet:
+    name: devnet

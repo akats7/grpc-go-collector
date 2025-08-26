@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY post_ping.py .
+ENV TARGET_URL=http://localhost:8080/post INTERVAL_SEC=5
+CMD ["python", "post_ping.py"]

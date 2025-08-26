@@ -1,0 +1,28 @@
+receivers:
+  otlp/one:
+    protocols:
+      http:
+        endpoint: "0.0.0.0:4314"
+  otlp/two:
+    protocols:
+      grpc:
+        endpoint: "0.0.0.0:4319"
+exporters:
+  debug:
+    verbosity: basic
+  otlp:
+    endpoint: "http://myservice:4319"
+    tls:
+      insecure: true
+processors:
+  batch:
+
+service:
+  pipelines:
+    traces/one:
+      receivers: [otlp/one]
+      processors: [batch]
+      exporters: [otlp]
+    traces/two:
+      receivers: [otlp/two]
+      exporters: [debug]
