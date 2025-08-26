@@ -57,7 +57,6 @@ payload = {
           }
 
 for i in range(100):
-    payload = {"seq": i, "msg": "hello"}
     try:
         r = requests.post(URL1, json=payload, timeout=3)
         r = requests.post(URL2, json=payload, timeout=3)
