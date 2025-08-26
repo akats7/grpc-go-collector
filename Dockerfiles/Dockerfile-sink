@@ -1,11 +1,4 @@
 FROM akats7-collector
 
-ENV HTTP_PROXY=https://google.com:443
-ENV http_proxy=https://opentelemetry.io:443
-
-ENV HTTPS_PROXY=https://opentelemetry.io:443
-ENV https_proxy=https://opentelemetry.io:443
-ENV NO_PROXY=myservice
-
 COPY ../configs/config.yaml /etc/otelcol/config.yaml
 

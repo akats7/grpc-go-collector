@@ -2,6 +2,6 @@ FROM docker.io/akats7/otelcollector
 
 ENV HTTP_PROXY=https://google.com:443
 ENV http_proxy=https://opentelemetry.io:443
-ENV NO_PROXY=myservice
+ENV NO_PROXY=collector-sink
 
 COPY ../configs/config.yaml /etc/otelcol/config.yaml
